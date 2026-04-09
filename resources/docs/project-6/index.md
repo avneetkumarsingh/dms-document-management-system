@@ -1,0 +1,3 @@
+- ## Project
+    - [CornerStone Dog](/docs/project-6/cornerstone-dog/overview)
+        - [C2C Sales Page Implementation & Issue Resolution](/docs/project-6/cornerstone-dog/c2c-sales-page-implementation-issue-resolution/introduction)

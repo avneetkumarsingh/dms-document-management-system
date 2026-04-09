@@ -1,0 +1,10 @@
+- ## Project
+    - [DMS](/docs/project-8/dms/overview)
+        - [DMS Project](/docs/project-8/dms/dms-project/introduction)
+            - [Purpose](/docs/project-8/dms/dms-project/purpose)
+            - [Technology Stack](/docs/project-8/dms/dms-project/technology-stack)
+            - [Key Models and Relationships](/docs/project-8/dms/dms-project/key-models-and-relationships)
+            - [Roles and Access Control](/docs/project-8/dms/dms-project/roles-and-access-control)
+            - [Core Routes and Route Groups](/docs/project-8/dms/dms-project/core-routes-and-route-groups)
+            - [LaRecipe Documentation Integration](/docs/project-8/dms/dms-project/larecipe-documentation-integration)
+            - [Important Services and Helpers](/docs/project-8/dms/dms-project/important-services-and-helpers)
