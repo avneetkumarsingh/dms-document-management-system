@@ -4,8 +4,8 @@
 
 ## Project Details
 
-**Project Name:** PWA Project for different domains  
-**Technologies Used:** Laravel 12, Vue JS 3, MySQL, SSH  
+**Project Name:** PWA Project for different domains 
+**Technologies Used:** Laravel 12, Vue JS 3, MySQL, SSH 
 
 ---
 
@@ -80,8 +80,8 @@ Filters can be changed and records will be displayed from Keitaro for the select
 - Domain Name
 - Domain Description
 - Website Type — `New` / `Existing`
-  - **New** will have "Configure Server"
-  - **Existing** will have "Absolute Path" on the existing server
+ - **New** will have "Configure Server"
+ - **Existing** will have "Absolute Path" on the existing server
 
 ---
 
@@ -136,8 +136,8 @@ Manages push notifications based on the PWA App.
 **Fields:**
 - Event, Title, Message, Notification Image
 - Notification Schedule — `Yes` / `No`
-  - If `No` — Send immediately
-  - If `Yes` — Send on specified Hours, Minutes, Seconds
+ - If `No` — Send immediately
+ - If `Yes` — Send on specified Hours, Minutes, Seconds
 
 > Scheduling runs in the background via **Laravel Cron Jobs**.
 
@@ -190,8 +190,8 @@ Customers are used to manage servers, domains, PWA apps, notifications, Facebook
 - Events, Customers, PWA Apps, Users
 - Title, Message, Notification Image
 - Schedule — `Yes` / `No`
-  - If `No` — Notification sends immediately
-  - If `Yes` — Schedule for server time (Hours, Minutes, Seconds)
+ - If `No` — Notification sends immediately
+ - If `Yes` — Schedule for server time (Hours, Minutes, Seconds)
 
 > Cron Job is used to send notifications to selected users at the scheduled time.
 
@@ -275,6 +275,5 @@ The **Taboola Pixel** section manages pixel data from Taboola campaigns received
 
 *Documentation last updated: February 4, 2026*
 
-
 > **Created:** April 8, 2026
-> **Last Updated:** April 8, 2026
+> **Last Updated:** April 9, 2026

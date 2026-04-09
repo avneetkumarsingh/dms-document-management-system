@@ -51,8 +51,8 @@ Manages push notifications based on the PWA App.
 **Fields:**
 - Event, Title, Message, Notification Image
 - Notification Schedule — `Yes` / `No`
-  - If `No` — Send immediately
-  - If `Yes` — Send on specified Hours, Minutes, Seconds
+ - If `No` — Send immediately
+ - If `Yes` — Send on specified Hours, Minutes, Seconds
 
 > Scheduling runs in the background via **Laravel Cron Jobs**.
 

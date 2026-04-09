@@ -29,7 +29,7 @@
             @endif
 
             {{-- Wrap EVERYTHING in one x-data so x-show works on cards --}}
-            <div x-data="{ activeFilter: 'all' }">
+            <div x-data="{ activeFilter: 'active' }">
 
                 <!-- Filter Tabs -->
                 <div class="mb-6">
@@ -47,18 +47,7 @@
                                 Active
                                 <span class="ml-1 bg-green-100 text-green-600 px-2 py-0.5 rounded-full text-xs">{{ $projects->where('status', 'active')->count() }}</span>
                             </a>
-                            <a @click="activeFilter = 'completed'"
-                               :class="activeFilter === 'completed' ? 'border-indigo-500 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
-                               class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm cursor-pointer">
-                                Completed
-                                <span class="ml-1 bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full text-xs">{{ $projects->where('status', 'completed')->count() }}</span>
-                            </a>
-                            <a @click="activeFilter = 'on_hold'"
-                               :class="activeFilter === 'on_hold' ? 'border-indigo-500 text-indigo-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
-                               class="whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm cursor-pointer">
-                                On Hold
-                                <span class="ml-1 bg-yellow-100 text-yellow-600 px-2 py-0.5 rounded-full text-xs">{{ $projects->where('status', 'on_hold')->count() }}</span>
-                            </a>
+
                         </nav>
                     </div>
                 </div>
@@ -81,7 +70,8 @@
                 @else
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         @foreach ($projects as $project)
-                            <div x-show="activeFilter === 'all' || activeFilter === '{{ $project->status }}'"
+                            @if($project->status === 'active')
+                            <div x-show="activeFilter === 'all' || activeFilter === 'active'"
                                  x-transition
                                  class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-all duration-200">
                                 <div class="flex justify-between items-start mb-4">
@@ -115,18 +105,13 @@
                                     View Project Details
                                 </a>
                             </div>
+                            @endif
                         @endforeach
                     </div>
 
                     <!-- Filter-specific empty states -->
                     <div x-show="activeFilter === 'active' && {{ $projects->where('status', 'active')->count() }} === 0" class="text-center py-16">
                         <p class="text-gray-500 text-sm">No active projects.</p>
-                    </div>
-                    <div x-show="activeFilter === 'completed' && {{ $projects->where('status', 'completed')->count() }} === 0" class="text-center py-16">
-                        <p class="text-gray-500 text-sm">No completed projects.</p>
-                    </div>
-                    <div x-show="activeFilter === 'on_hold' && {{ $projects->where('status', 'on_hold')->count() }} === 0" class="text-center py-16">
-                        <p class="text-gray-500 text-sm">No projects on hold.</p>
                     </div>
                 @endif
 

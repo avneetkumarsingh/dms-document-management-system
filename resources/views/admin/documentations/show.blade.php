@@ -9,14 +9,19 @@
             </div>
 
             <div class="flex items-center gap-3">
-                {{-- 🔥 VIEW IN LARECIPE --}}
+                {{-- 🔥 View Documentation --}}
                 @if($documentation->status === 'published' && $documentation->project)
-                    <a href="{{ url('/docs/project-' . $documentation->project->id . '/' . \Illuminate\Support\Str::slug($documentation->project->name) . '/' . \Illuminate\Support\Str::slug($documentation->title) . '/introduction') }}"
+                    <a href="{{ route('larecipe.show', ['version' => 'project-' . $documentation->project->id, 'page' => \Illuminate\Support\Str::slug($documentation->project->name) . '/' . \Illuminate\Support\Str::slug($documentation->title) . '/introduction']) }}"
                        target="_blank"
-                       class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
-                        View in LaRecipe
+                       class="inline-flex items-center justify-center rounded-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 text-sm font-semibold transition-colors">
+                        View Documentation
                     </a>
                 @endif
+
+                <a href="{{ route('admin.documentations.edit', $documentation) }}"
+                   class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                    Edit
+                </a>
 
                 {{-- DELETE --}}
                 <form action="{{ route('admin.documentations.destroy', $documentation) }}" method="POST" onsubmit="return confirm('Delete this documentation? This cannot be undone.')">

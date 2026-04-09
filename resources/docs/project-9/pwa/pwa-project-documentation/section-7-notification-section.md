@@ -12,8 +12,8 @@
 - Events, Customers, PWA Apps, Users
 - Title, Message, Notification Image
 - Schedule — `Yes` / `No`
-  - If `No` — Notification sends immediately
-  - If `Yes` — Schedule for server time (Hours, Minutes, Seconds)
+ - If `No` — Notification sends immediately
+ - If `Yes` — Schedule for server time (Hours, Minutes, Seconds)
 
 > Cron Job is used to send notifications to selected users at the scheduled time.
 

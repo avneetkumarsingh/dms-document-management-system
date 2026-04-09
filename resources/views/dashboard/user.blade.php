@@ -231,10 +231,12 @@
                             <tr>
                                 <th>Project</th>
                                 <th>Status</th>
-                                <th>Start Date</th>
-                                <th>End Date</th>
-                                <th>Time Logged</th>
-                                <th>Docs</th>
+                                @if(auth()->user()->role !== 'sales')
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Time Logged</th>
+                                    <th>Docs</th>
+                                @endif
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -256,10 +258,12 @@
                                             <span class="ubadge ubadge--yellow">● On Hold</span>
                                         @endif
                                     </td>
-                                    <td class="text-sm text-gray-500">{{ $project->start_date ? $project->start_date->format('M j, Y') : '—' }}</td>
-                                    <td class="text-sm text-gray-500">{{ $project->end_date ? $project->end_date->format('M j, Y') : '—' }}</td>
-                                    <td class="text-sm text-gray-600">{{ $project->timeLogs->sum('hours_spent') ?? 0 }} hrs</td>
-                                    <td class="text-sm text-gray-600">{{ $project->documentations_count ?? 0 }}</td>
+                                    @if(auth()->user()->role !== 'sales')
+                                        <td class="text-sm text-gray-500">{{ $project->start_date ? $project->start_date->format('M j, Y') : '—' }}</td>
+                                        <td class="text-sm text-gray-500">{{ $project->end_date ? $project->end_date->format('M j, Y') : '—' }}</td>
+                                        <td class="text-sm text-gray-600">{{ $project->timeLogs->sum('hours_spent') ?? 0 }} hrs</td>
+                                        <td class="text-sm text-gray-600">{{ $project->documentations_count ?? 0 }}</td>
+                                    @endif
                                     <td>
                                         <a href="{{ route('user.projects.show', $project) }}" class="uaction-btn uaction-btn--view">View</a>
                                     </td>

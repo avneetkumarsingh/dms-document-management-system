@@ -56,6 +56,25 @@ class LaRecipeExportService
     }
 
     /**
+     * Export documentation for sales user - all published docs in assigned projects
+     */
+    public function exportSalesDocumentation($userId)
+    {
+        // Only get projects assigned to this user, but don't filter docs by creator
+        $projects = \App\Models\Project::whereHas('users', function($query) use ($userId) {
+            $query->where('users.id', $userId);
+        })->with(['documentations' => function($query) {
+            $query->where('status', 'published');
+        }])->get();
+
+        $this->createNavigationFile($projects, null); // No user filter for navigation
+
+        foreach ($projects as $project) {
+            $this->exportProjectDocumentationForSales($project);
+        }
+    }
+
+    /**
      * Export specific project documentation to LaRecipe (optionally filtered by user)
      */
     public function exportProjectDocumentation(Project $project, $userId = null)
@@ -76,6 +95,26 @@ class LaRecipeExportService
         }
         // Create navigation for this project only
         $this->createProjectNavigationFile($project, $version, $userId);
+    }
+
+    /**
+     * Export all published project documentation for sales users
+     */
+    public function exportProjectDocumentationForSales(Project $project)
+    {
+        $version = 'project-' . $project->id;
+        $projectPath = $this->docsPath . '/' . $version . '/' . Str::slug($project->name);
+        if (!File::exists($projectPath)) {
+            File::makeDirectory($projectPath, 0755, true);
+        }
+        $this->createProjectOverview($project, $projectPath, null);
+        // Export ALL published docs (no creator filter)
+        $docsQuery = $project->documentations()->where('status', 'published');
+        foreach ($docsQuery->get() as $doc) {
+            $this->exportDocumentation($doc, $projectPath, $version);
+        }
+        // Create navigation for this project
+        $this->createProjectNavigationFile($project, $version, null);
     }
 
 

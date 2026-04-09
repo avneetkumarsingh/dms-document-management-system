@@ -20,6 +20,7 @@
             <form action="{{ route('admin.documentations.update', $documentation) }}" method="POST" id="adminDocForm">
                 @csrf
                 @method('PUT')
+                <input type="hidden" name="status" id="statusInput" value="{{ old('status', $documentation->status) }}">
 
                 <div class="flex flex-col lg:flex-row gap-6">
                     <div class="flex-1">
@@ -58,20 +59,22 @@
                             <h3 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Document Settings</h3>
 
                             <div class="mb-4">
-                                <label for="status" class="block text-sm font-medium text-gray-700 mb-2">Status</label>
-                                <select name="status" id="status" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                    <option value="draft" {{ old('status', $documentation->status) === 'draft' ? 'selected' : '' }}>Draft</option>
-                                    <option value="published" {{ old('status', $documentation->status) === 'published' ? 'selected' : '' }}>Published</option>
-                                </select>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" onclick="document.getElementById('statusInput').value='draft'" class="border-2 rounded-lg p-3 text-sm font-medium transition-all text-center {{ old('status', $documentation->status) === 'draft' ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600' }}" id="draftBtn">📝 Draft</button>
+                                    <button type="button" onclick="document.getElementById('statusInput').value='published'" class="border-2 rounded-lg p-3 text-sm font-medium transition-all text-center {{ old('status', $documentation->status) === 'published' ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 text-gray-600' }}" id="publishedBtn">✅ Published</button>
+                                </div>
                                 @error('status')
                                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
 
-                            <div class="space-y-3">
-                                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 rounded-lg text-sm font-medium transition-colors">Update Documentation</button>
-                                <a href="{{ route('admin.documentations.show', $documentation) }}" class="w-full inline-flex items-center justify-center border border-gray-200 text-gray-700 hover:bg-gray-50 px-4 py-3 rounded-lg text-sm font-medium transition-colors">Cancel</a>
+                            <div class="space-y-2">
+                                <button type="submit" onclick="document.getElementById('statusInput').value='draft'" class="w-full border border-indigo-600 text-indigo-600 hover:bg-indigo-50 px-4 py-3 rounded-lg text-sm font-medium transition-colors">Save as Draft</button>
+                                <button type="submit" onclick="document.getElementById('statusInput').value='published'" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 rounded-lg text-sm font-medium transition-colors">Update & Publish</button>
                             </div>
+
+                            <p class="text-xs text-gray-400 mt-3 text-center">Draft: Saved but not visible in docs<br>Published: Visible in project docs</p>
                         </div>
                     </div>
                 </div>

@@ -14,8 +14,8 @@
 - Domain Name
 - Domain Description
 - Website Type — `New` / `Existing`
-  - **New** will have "Configure Server"
-  - **Existing** will have "Absolute Path" on the existing server
+ - **New** will have "Configure Server"
+ - **Existing** will have "Absolute Path" on the existing server
 
 ---
 

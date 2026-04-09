@@ -16,11 +16,14 @@
                     @else
                         <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium">On Hold</span>
                     @endif
-                    <div class="text-sm text-gray-500 mt-1">
-                        📅 {{ $project->start_date ? $project->start_date->format('M j, Y') : 'Not set' }} → {{ $project->end_date ? $project->end_date->format('M j, Y') : 'Not set' }}
-                    </div>
+                    @if(auth()->user()->role !== 'sales')
+                        <div class="text-sm text-gray-500 mt-1">
+                            📅 {{ $project->start_date ? $project->start_date->format('M j, Y') : 'Not set' }} → {{ $project->end_date ? $project->end_date->format('M j, Y') : 'Not set' }}
+                        </div>
+                    @endif
                 </div>
 
+            @if(auth()->user()->role !== 'sales')
                 <a href="{{ route('user.projects.edit', $project) }}"
                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
                     ✏️ Edit
@@ -35,6 +38,7 @@
                         🗑️ Delete
                     </button>
                 </form>
+            @endif
             </div>
         </div>
     </x-slot>
@@ -60,6 +64,7 @@
 
             <!-- Stats Cards -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                @if(auth()->user()->role !== 'sales')
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                     <div class="flex items-center">
                         <div class="flex-shrink-0">
@@ -73,6 +78,7 @@
                         </div>
                     </div>
                 </div>
+                @endif
 
                 <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                     <div class="flex items-center">
@@ -103,6 +109,7 @@
                 </div>
             </div>
 
+            @if(auth()->user()->role !== 'sales')
             <!-- Log Time Section -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-8" x-data="{ showForm: false }">
                 <div class="flex justify-between items-center mb-4">
@@ -197,6 +204,7 @@
                     </div>
                 @endif
             </div>
+            @endif
 
             <!-- Project Documentation Section -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">

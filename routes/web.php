@@ -10,13 +10,15 @@ use App\Http\Controllers\User\UserProjectController;
 use App\Http\Controllers\User\DocumentationController as UserDocumentationController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('dashboard');
 });
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
 Route::get('/dashboard', function () {
 
-    if (auth()->user()->role === 'admin') {
+    $user = auth()->user();
+
+    if ($user->role === 'admin') {
 
         $totalProjects  = \App\Models\Project::count();
         $totalDocs      = \App\Models\Documentation::count();
@@ -39,7 +41,6 @@ Route::get('/dashboard', function () {
 
     } else {
 
-        $user = auth()->user();
         $hour = now()->hour;
 
         $activeProjects = $user->projects()

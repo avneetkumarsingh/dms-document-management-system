@@ -20,12 +20,15 @@ class LaRecipeUserDocsMiddleware
         $publishedVersions = array_merge(['1.0'], $projectVersions);
         config(['larecipe.versions.published' => $publishedVersions]);
 
-        if (Auth::check() && Auth::user()->role !== 'admin') {
-            // Export only the current user's docs
-            app(LaRecipeExportService::class)->exportUserDocumentation(Auth::id());
-        } elseif (Auth::check() && Auth::user()->role === 'admin') {
+        if (Auth::check() && Auth::user()->role === 'admin') {
             // Export all docs for admin
             app(LaRecipeExportService::class)->exportAllDocumentation();
+        } elseif (Auth::check() && Auth::user()->role === 'sales') {
+            // Export all published docs in assigned projects for sales (no creator filter)
+            app(LaRecipeExportService::class)->exportSalesDocumentation(Auth::id());
+        } elseif (Auth::check()) {
+            // Export only the current user's docs for developer and others
+            app(LaRecipeExportService::class)->exportUserDocumentation(Auth::id());
         }
         return $next($request);
     }

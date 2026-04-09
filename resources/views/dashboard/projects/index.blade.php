@@ -26,7 +26,7 @@
                                     <td>{{ $project->slug }}</td>
                                     <td>{{ $project->description }}</td>
                                     <td>
-                                        <a href="{{ route('documentations.index', $project) }}" class="btn btn-primary">View Documentation</a>
+                                        <a href="{{ route('documentations.index', $project) }}" class="inline-flex items-center justify-center rounded-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 text-sm font-semibold transition-colors">View Documentation</a>
                                     </td>
                                 </tr>
                             @endforeach
